@@ -446,13 +446,68 @@ def preview_banner(preview: bool) -> str:
             '</div>')
 
 
+# Shared AI SDLC footer (citation line, badges, copyright). main() fills FOOTER before pages render.
+FOOTER: dict = {"metrics": 0, "updated": "", "preview": True}
+
+
+def last_updated() -> str:
+    """Month and year of the last commit, so the "updated" badge never goes stale."""
+    import datetime
+    import subprocess
+    try:
+        out = subprocess.run(["git", "-C", str(ROOT), "log", "-1", "--format=%cs"],
+                             capture_output=True, text=True, check=True).stdout.strip()
+        d = datetime.date.fromisoformat(out)
+    except (OSError, ValueError, subprocess.CalledProcessError):
+        d = datetime.date.today()
+    return d.strftime("%b %Y")
+
+
+def badge(key: str, value: str, href: str = "", dot: bool = False) -> str:
+    mark = '<span class="d"></span>' if dot else ""
+    inner = f'{mark}<span class="k">{esc(key)}</span><span class="v">{esc(value)}</span>'
+    if href:
+        return f'<li><a class="b" href="{esc(href)}" rel="noopener">{inner}</a></li>'
+    return f'<li><span class="b">{inner}</span></li>'
+
+
 def footer(site: dict, n_refs: int) -> str:
     sis = " · ".join(f'<a href="{esc(s["url"])}">{esc(s["title"])}</a>' for s in site.get("sister_maps", []))
+    cite = site["citation"]
+    author_short = cite["author_short"]
+    ref_text = f'{author_short}, {site["title"]}: {site["headline"]}, {cite["year"]}. {site["site_url"]}/'
+    badges = []
+    # The counter is a third-party image (visitor-badge.laobi.icu); preview builds show a plain
+    # pill instead, so local builds and browser checks make no outside request and add no visits.
+    if FOOTER["preview"]:
+        badges.append(badge("visitors", "counted on the live site"))
+    else:
+        src = ("https://visitor-badge.laobi.icu/badge?page_id=" + cite["counter_id"]
+               + "&left_text=visitors&left_color=%2371717A&right_color=%233F3F46")
+        badges.append(f'<li><img class="counter" src="{esc(src)}" alt="Visitor count" height="20" '
+                      f'loading="lazy" referrerpolicy="no-referrer"></li>')
+    badges += [badge("topic", cite["topic"]),
+               badge("updated", FOOTER["updated"]),
+               badge("status", "live", dot=True),
+               badge("metrics", str(FOOTER["metrics"])),
+               badge("sources", str(n_refs), "sources.html")]
+    if cite.get("doi"):
+        badges.append(badge("DOI", cite["doi"], f'https://doi.org/{cite["doi"]}'))
+    badges += [badge("content", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/"),
+               badge("code", "MIT", "https://opensource.org/licenses/MIT")]
     return (f'<footer class="footer"><div class="footer-inner"><div><div class="footer-title">'
             f'{esc(site["title"])}</div><p>Independent, vendor-neutral reference by '
-            f'<a href="{esc(site["author_url"])}">{esc(site["author"])}</a>. Prose CC BY 4.0, tooling MIT.</p>'
+            f'<a href="{esc(site["author_url"])}">{esc(site["author"])}</a>.</p>'
             f'<p>{n_refs} sources, each checked on the date shown. <a href="sources.html">How sources are checked</a>.</p></div>'
             f'<div><p>Also: {sis}</p><p><a href="{esc(site["repo_url"])}">Source on GitHub</a></p></div>'
+            f'</div><div class="footer-cite">'
+            f'<p class="footer-ref">{esc(author_short)}, <i>{esc(site["title"])}: {esc(site["headline"])}</i>, '
+            f'{esc(str(cite["year"]))}. <button class="cite-copy" type="button" data-cite="{esc(ref_text)}">'
+            f'Copy citation</button></p>'
+            f'<ul class="footer-badges" aria-label="About this site">{"".join(badges)}</ul>'
+            f'<p class="footer-small">© {esc(str(cite["year"]))} {esc(site["author"])}. '
+            f'Content <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code '
+            f'<a href="https://opensource.org/licenses/MIT">MIT</a>.</p>'
             f'</div></footer>')
 
 
@@ -807,6 +862,7 @@ def main(argv=None) -> int:
     cited = {s for m in metrics.values() for s in page_sources(m)} | {
         s for p in pages.values() for s in p.get("sources") or []}
     n_refs = len(cited)
+    FOOTER.update(metrics=len(metrics), updated=last_updated(), preview=a.preview)
 
     svg = build_map(mp, site["title"])
     (out / "ai-sdlc-metrics-map.svg").write_text(

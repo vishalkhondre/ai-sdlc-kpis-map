@@ -32,6 +32,8 @@ D-005). Vishal accepted the content and guesses on
 
 ## Session log
 
+- **2026-12-02** Shared citation footer (badges, copy citation, visitor counter), CITATION.cff and .zenodo.json (D-019).
+
 - **2026-11-28** Added the example dashboard on its own link, `dashboard/`, linked from the top tabs (D-018).
 
 - **2026-11-27** Published: PR #1 merged, Deploy to GitHub Pages run on `main`, live site checked.

@@ -85,3 +85,14 @@
   }
   if (bar || links.length) { window.addEventListener('scroll', onScroll, { passive: true }); onScroll(); }
 })();
+
+/* Copy citation button in the footer. */
+(function () {
+  var b = document.querySelector('.cite-copy');
+  if (!b) return;
+  b.addEventListener('click', function () {
+    var done = function (t) { b.textContent = t; setTimeout(function () { b.textContent = 'Copy citation'; }, 1800); };
+    if (navigator.clipboard) navigator.clipboard.writeText(b.getAttribute('data-cite')).then(function () { done('Copied'); }, function () { done('Copy failed'); });
+    else done('Copy failed');
+  });
+})();

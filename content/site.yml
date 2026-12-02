@@ -14,6 +14,14 @@ author: "Vishal Khondre"
 author_url: "https://www.linkedin.com/in/vishalkhondre/"
 repo_url: "https://github.com/vishalkhondre/ai-sdlc-kpis-map"
 site_url: "https://vishalkhondre.github.io/ai-sdlc-kpis-map"   # intended public URL
+# Citation footer shared across the AI SDLC sites. doi stays empty until Zenodo issues one;
+# the DOI badge appears only once it is set.
+citation:
+  author_short: "V. Khondre"
+  year: 2026
+  topic: "AI SDLC metrics"
+  counter_id: "vishalkhondre.github.io.ai-sdlc-kpis-map"
+  doi: ""
 sister_maps:
   - title: "The AI SDLC Map"
     url: "https://vishalkhondre.github.io/ai-sdlc-map/"
