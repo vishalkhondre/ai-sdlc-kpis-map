@@ -128,3 +128,12 @@ made up and every view says "Sample data, not real benchmarks". Metric text is c
 `content/metrics/`.
 **Why.** He wants people to be able to picture the metrics in a dashboard, on its own page rather than inside the map.
 **Note.** The dashboard's metric text is a copy. If a metric's definition changes, edit the dashboard too.
+
+## D-019 Shared citation footer, DOI and visitor counter (2 Dec 2026)
+
+Vishal asked for a footer like the Agentic SWE book's: a citation line, badges and a copyright line, shared
+across his AI SDLC sites and READMEs. He chose the subtle pill style (design system v1.1), kept CC BY 4.0
+for content and MIT for code on all three repos, switched the repos on in Zenodo for DOIs, and asked for a
+visitor counter. The counter is the third-party visitor-badge.laobi.icu image; preview builds show a plain
+pill instead so local builds and browser checks make no outside request. The DOI badge appears only once
+`citation.doi` in `content/site.yml` is set. "All rights reserved" is left out because it contradicts CC BY.

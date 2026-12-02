@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this map, please cite it as below."
+type: dataset
+title: "AI SDLC Metrics & KPIs Map: What to measure when AI joins software delivery"
+authors:
+  - family-names: Khondre
+    given-names: Vishal
+date-released: 2026-11-27
+url: "https://vishalkhondre.github.io/ai-sdlc-kpis-map/"
+repository-code: "https://github.com/vishalkhondre/ai-sdlc-kpis-map"
+license: CC-BY-4.0
+keywords:
+  - AI SDLC
+  - software delivery metrics
+  - DORA
+  - developer productivity
+  - AI coding agents
+abstract: >-
+  A vendor-neutral reference for measuring the AI SDLC: one map of five dimensions an enterprise
+  watches, from business outcomes to quality and governance, with every metric defined, its formula
+  given and its source named.
